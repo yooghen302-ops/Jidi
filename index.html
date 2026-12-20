@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jidi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, #921d32, transparent 55%),
+    linear-gradient(145deg, #39000d, #180007);
+  color: #ffe6a5;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 18px;
+  position: relative;
+}
+
+.gold {
+  color: #ffdb83;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 11vw, 85px);
+  color: #ffdc83;
+  text-shadow: 0 0 15px #ffbd4a, 0 0 35px #d78d21;
+}
+
+h2 {
+  color: #ffdf9b;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.subtitle {
+  margin-top: 12px;
+  letter-spacing: 2px;
+  font-size: 12px;
+  color: #f7c979;
+}
+
+input {
+  margin-top: 25px;
+  padding: 15px 20px;
+  width: min(85%, 300px);
+  border-radius: 30px;
+  border: 1px solid #ffd36b;
+  background: #4b0718;
+  color: white;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+}
+
+input::placeholder {
+  color: #d9b5a0;
+}
+
+button {
+  padding: 13px 27px;
+  border: 1px solid #ffe4a1;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ffe9a9, #c18b32);
+  color: #4b0710;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 22px;
+  box-shadow: 0 0 20px #c9953e;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px gold;
+}
+
+.crown {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px gold; }
+  to { text-shadow: 0 0 35px gold, 0 0 60px #ff9e00; }
+}
+
+/* GIFT BOX */
+
+.gift-container {
+  margin: 35px 0;
+  cursor: pointer;
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.gift-box {
+  font-size: 120px;
+  filter: drop-shadow(0 0 20px gold);
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.gift-container:hover .gift-box {
+  transform: scale(1.15);
+}
+
+/* MESSAGE CARD */
+
+.message {
+  width: min(100%, 520px);
+  padding: 28px 23px;
+  margin-top: 25px;
+  border: 1px solid #d9ad5b;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(111,13,35,.92), rgba(49,0,13,.96));
+  box-shadow: 0 0 30px rgba(255,193,76,.22);
+}
+
+.message h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 39px;
+  margin-bottom: 20px;
+  color: #ffdc83;
+}
+
+.message p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* PHOTO */
+
+.photo {
+  width: min(100%, 320px);
+  max-height: 390px;
+  object-fit: cover;
+  border: 5px solid #eac36b;
+  border-radius: 18px;
+  box-shadow: 0 0 30px gold;
+  margin: 20px auto;
+  display: block;
+}
+
+.photo-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15,0,5,.94);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popup-content {
+  background: linear-gradient(145deg, #790f27, #33000c);
+  border: 2px solid #e9bd67;
+  border-radius: 25px;
+  padding: 25px 18px;
+  width: min(100%, 400px);
+  box-shadow: 0 0 45px rgba(255,202,91,.5);
+  animation: appear .6s ease;
+}
+
+@keyframes appear {
+  from { transform: scale(.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* SPARKLES */
+
+.sparkle {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  z-index: 100;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  margin-top: 35px;
+  color: #d6a95c;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.error {
+  color: #ffb2b2;
+  margin-top: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1: PASSWORD -->
+
+<section class="screen" id="login">
+
+  <div class="crown">👑</div>
+
+  <h1 class="glow">A Special Surprise</h1>
+
+  <p class="subtitle">A LITTLE SOMETHING JUST FOR YOU</p>
+
+  <p style="margin-top:25px">
+    Someone very special has a birthday surprise waiting...
+  </p>
+
+  <p class="gold" style="margin-top:10px">
+    This one's for Jidi ❤️
+  </p>
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Enter your secret password"
+    onkeydown="if(event.key==='Enter') unlock()"
+  >
+
+  <button onclick="unlock()">Unlock My Surprise ✨</button>
+
+  <p id="error" class="error"></p>
+
+  <p style="margin-top:50px;font-size:11px;color:#b88c50">
+    MADE WITH A LITTLE EXTRA MAGIC
+  </p>
+
+</section>
+
+
+<!-- SCREEN 2: WELCOME -->
+
+<section class="screen hidden" id="welcome">
+
+  <div class="crown">✨👑✨</div>
+
+  <p class="subtitle">TODAY IS ALL ABOUT YOU</p>
+
+  <h1 class="glow">Happy Birthday</h1>
+
+  <h2 style="font-size:27px;margin-top:10px">
+    Sathveena Sri
+  </h2>
+
+  <p style="margin-top:12px">My dearest Jidi ❤️</p>
+
+  <p style="margin-top:20px">
+    Your birthday surprise is waiting to be opened.
+  </p>
+
+  <div class="gift-container" onclick="openGift()">
+    <div class="gift-box" id="gift">🎁</div>
+  </div>
+
+  <p class="gold">TAP THE PRESENT TO OPEN</p>
+
+  <p style="margin-top:10px;font-size:12px">
+    A little gift, with lots of love.
+  </p>
+
+</section>
+
+
+<!-- SCREEN 3: BIRTHDAY WISH -->
+
+<section class="screen hidden" id="birthday">
+
+  <p class="subtitle">A DAY MADE EXTRA SPECIAL</p>
+
+  <h1 class="glow">For Jidi ❤️</h1>
+
+  <div class="message">
+
+    <h2>Happy Birthday, Beautiful!</h2>
+
+    <p>
+      Dear Jidi,
+      <br><br>
+
+      Today is all about celebrating you and the
+      wonderful person you are.
+      <br><br>
+
+      I hope this new chapter of your life brings
+      you endless happiness, beautiful memories
+      and countless reasons to smile.
+      <br><br>
+
+      May every dream you've been holding close
+      slowly turn into reality. May you always have
+      the courage to chase what you want, the
+      strength to overcome every challenge and
+      the happiness you truly deserve.
+      <br><br>
+
+      I hope life surprises you in the most beautiful
+      ways. May you meet wonderful people,
+      experience unforgettable moments and
+      achieve things that make you incredibly proud.
+      <br><br>
+
+      Never stop being yourself. Keep that beautiful
+      smile, keep shining and never forget how
+      special you are.
+      <br><br>
+
+      <span class="gold">
+        Wishing you a lifetime of love, laughter,
+        success and magical moments.
+        <br><br>
+        Happy Birthday, Jidi! ❤️
+      </span>
+    </p>
+
+  </div>
+
+  <button onclick="showPhoto()">
+    Open Your Special Picture ✨
+  </button>
+
+  <p style="margin-top:15px;color:#e9bd67">
+    ✦ A little golden memory for you ✦
+  </p>
+
+  <footer>
+    MADE ESPECIALLY FOR SATHVEENA SRI
+  </footer>
+
+</section>
+
+
+<!-- SCREEN 4: PHOTO POPUP -->
+
+<div class="photo-popup hidden" id="photoPopup">
+
+  <div class="popup-content">
+
+    <p class="subtitle">A BEAUTIFUL SOUL</p>
+
+    <h1 style="font-size:47px">Jidi ❤️</h1>
+
+    <!-- YOUR PERMANENT GITHUB PHOTO -->
+    <img
+      src="jidi.jpg"
+      alt="Sathveena Sri - Jidi"
+      class="photo"
+    >
+
+    <p class="gold">
+      Some people make the world a little brighter
+      just by being in it.
+    </p>
+
+    <p style="margin-top:12px">
+      And today, we're celebrating you!
+    </p>
+
+    <button onclick="closePhoto()">Close Surprise ✨</button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+/* PASSWORD */
+
+function unlock() {
+
+  const password = document.getElementById("password").value;
+
+  if(password === "piggy-piggy") {
+
+    document.getElementById("login").classList.add("hidden");
+
+    document.getElementById("welcome").classList.remove("hidden");
+
+    startSparkles();
+
+    celebration(30);
+
+  } else {
+
+    document.getElementById("error").innerText =
+      "Wrong password! Try again, Jidi ❤️";
+
+  }
+
+}
+
+
+/* OPEN PRESENT */
+
+function openGift() {
+
+  const gift = document.getElementById("gift");
+
+  gift.style.transform = "scale(1.5) rotate(15deg)";
+
+  celebration(120);
+
+  setTimeout(() => {
+
+    document.getElementById("welcome").classList.add("hidden");
+
+    document.getElementById("birthday").classList.remove("hidden");
+
+    celebration(80);
+
+  }, 900);
+
+}
+
+
+/* PHOTO POPUP */
+
+function showPhoto() {
+
+  document.getElementById("photoPopup").classList.remove("hidden");
+
+  celebration(80);
+
+}
+
+function closePhoto() {
+
+  document.getElementById("photoPopup").classList.add("hidden");
+
+}
+
+
+/* FALLING SPARKLES */
+
+function createSparkle() {
+
+  const sparkle = document.createElement("div");
+
+  sparkle.className = "sparkle";
+
+  const symbols = ["✨","⭐","✦","🌟","💛","✧"];
+
+  sparkle.innerText =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  sparkle.style.left = Math.random() * 100 + "vw";
+
+  sparkle.style.fontSize = (12 + Math.random() * 25) + "px";
+
+  sparkle.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => sparkle.remove(), 8500);
+
+}
+
+
+/* SPARKLE CELEBRATION */
+
+function celebration(amount) {
+
+  for(let i = 0; i < amount; i++) {
+
+    setTimeout(createSparkle, i * 20);
+
+  }
+
+}
+
+
+/* CONTINUOUS MAGIC */
+
+function startSparkles() {
+
+  setInterval(createSparkle, 250);
+
+}
+
+</script>
+
+</body>
+</html>
